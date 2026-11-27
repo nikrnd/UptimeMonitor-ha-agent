@@ -1,0 +1,16 @@
+configuration:
+  server_url:
+    name: URL del server Vedetta
+    description: Indirizzo del server Vedetta, es. https://monitor.example.com o http://192.168.1.10:8080
+  token:
+    name: Token
+    description: Token del server generato da Vedetta con "Aggiungi server" (mostrato una sola volta)
+  interval:
+    name: Intervallo (secondi)
+    description: Ogni quanti secondi raccogliere e inviare le metriche
+  terminal:
+    name: Terminale remoto
+    description: Permette di aprire dalla GUI di Vedetta una shell nel container dell'add-on (non nel sistema host)
+  insecure_tls:
+    name: Accetta certificati non validi
+    description: Solo per test con certificati self-signed
