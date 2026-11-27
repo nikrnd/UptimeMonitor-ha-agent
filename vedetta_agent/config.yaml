@@ -1,5 +1,5 @@
 name: Vedetta Agent
-version: "1.26.1"
+version: "1.27.0"
 slug: vedetta_agent
 description: Invia le metriche di Home Assistant al server di monitoraggio Vedetta
 url: https://github.com/OWNER/vedetta/tree/main/homeassistant/vedetta_agent
@@ -16,7 +16,9 @@ host_network: true
 host_pid: true
 docker_api: true
 hassio_api: true
-hassio_role: default
+# manager: lettura e installazione degli aggiornamenti (Core, OS, Supervisor, add-on) e riavvii
+# tramite il Supervisor; usati solo se abilitati con updates_allowed / reboot_allowed.
+hassio_role: manager
 privileged:
   - SYS_PTRACE
 options:
@@ -25,9 +27,15 @@ options:
   interval: 30
   terminal: false
   insecure_tls: false
+  updates_check_hours: 6
+  updates_allowed: false
+  reboot_allowed: false
 schema:
   server_url: url
   token: password
   interval: int(5,3600)
   terminal: bool
   insecure_tls: bool
+  updates_check_hours: int(0,168)
+  updates_allowed: bool
+  reboot_allowed: bool

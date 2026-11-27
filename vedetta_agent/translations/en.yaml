@@ -14,3 +14,12 @@ configuration:
   insecure_tls:
     name: Accept invalid certificates
     description: Only for testing with self-signed certificates
+  updates_check_hours:
+    name: Update check (hours)
+    description: How often to check for Home Assistant updates (Core, OS, Supervisor, add-ons); 0 disables the periodic check
+  updates_allowed:
+    name: Updates from Vedetta
+    description: Allows starting the updates of Core, OS, Supervisor and add-ons from the Vedetta GUI (also automatically)
+  reboot_allowed:
+    name: Restart from Vedetta
+    description: Allows restarting Home Assistant Core or the whole host from the Vedetta GUI

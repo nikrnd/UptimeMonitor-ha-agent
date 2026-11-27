@@ -24,6 +24,10 @@ TOKEN=$(opt token "")
 INTERVAL=$(opt interval 30)
 TERMINAL=$(opt terminal false)
 INSECURE=$(opt insecure_tls false)
+UPD_HOURS=$(opt updates_check_hours 6)
+UPD_ALLOWED=$(opt updates_allowed false)
+REBOOT=$(opt reboot_allowed false)
+case "$UPD_HOURS" in ''|*[!0-9]*) UPD_HOURS=6 ;; esac
 
 if [ -z "$SERVER_URL" ] || [ -z "$TOKEN" ]; then
   bashio::exit.nok "Impostare server_url e token nella configurazione dell'add-on (li fornisce Vedetta con 'Aggiungi server')."
@@ -83,9 +87,13 @@ TERMINAL_USER=root
 INSECURE_TLS=$([ "$INSECURE" = "true" ] && echo yes || echo no)
 HOST_NAME=${HOST_NAME}
 OS_NAME=${OS_NAME}
-# inside an add-on the container's own users and apt are meaningless
+# inside an add-on the container's own users are meaningless; updates are the
+# Home Assistant ones (Core, OS, Supervisor, add-ons), through the Supervisor
 COLLECT_USERS=no
-UPDATES_CHECK_HOURS=0
+UPDATES_CHECK_HOURS=${UPD_HOURS}
+UPDATES_UPGRADE=$([ "$UPD_ALLOWED" = "true" ] && echo yes || echo no)
+REBOOT_ALLOWED=$([ "$REBOOT" = "true" ] && echo yes || echo no)
+BLOCK_ALLOWED=no
 DOCKER_SOCKET=/run/docker.sock
 CONFEOF
 

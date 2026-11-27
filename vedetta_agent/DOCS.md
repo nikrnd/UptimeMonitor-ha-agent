@@ -26,6 +26,9 @@ Invia le metriche di questa installazione di Home Assistant al server di monitor
 | `interval` | secondi tra una raccolta e l'altra (default 30) |
 | `terminal` | terminale remoto dalla GUI di Vedetta: apre una shell **nel container dell'add-on**, non nel sistema host (default disattivato) |
 | `insecure_tls` | accetta certificati non validi (solo test) |
+| `updates_check_hours` | ogni quante ore controllare gli aggiornamenti di Home Assistant (default 6, 0 = solo con "Verifica ora") |
+| `updates_allowed` | permette di avviare dalla GUI di Vedetta, anche in automatico, gli aggiornamenti di Core, sistema operativo, Supervisor e add-on (default disattivato) |
+| `reboot_allowed` | permette di riavviare dalla GUI di Vedetta Home Assistant Core o l'intero host (default disattivato) |
 
 ## Cosa viene monitorato
 
@@ -34,7 +37,20 @@ Invia le metriche di questa installazione di Home Assistant al server di monitor
 - **Specifiche**: nome host e versione di Home Assistant OS e Core (letti dal Supervisor), CPU, RAM, dischi.
 
 Non applicabili su Home Assistant OS e quindi disattivati: utenti di sistema, firewall UFW, fail2ban,
-aggiornamenti apt (Home Assistant si aggiorna dalla propria interfaccia).
+aggiornamenti apt.
+
+## Aggiornamenti di Home Assistant
+
+La scheda **Aggiornamenti** del server in Vedetta elenca i componenti con una nuova versione (Core,
+sistema operativo, Supervisor, add-on), letti dal Supervisor. Con `updates_allowed` attivo si possono
+aggiornare uno alla volta, a scelta o tutti insieme (con backup parziale facoltativo prima di Core e
+add-on), e attivare l'**aggiornamento automatico** giornaliero nelle Impostazioni del server. Con
+`reboot_allowed` si può riavviare Home Assistant Core o l'host. L'ordine è sempre add-on, Supervisor,
+Core e per ultimo il sistema operativo, che riavvia l'host. L'add-on Vedetta Agent non si aggiorna da
+Vedetta (il Supervisor lo fermerebbe durante l'operazione): aggiornalo da Home Assistant.
+
+Per questo l'add-on usa il ruolo Supervisor **manager**: senza le due opzioni Vedetta legge soltanto le
+versioni.
 
 ## Aggiornamenti
 
